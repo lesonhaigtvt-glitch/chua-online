@@ -87,6 +87,11 @@ canvas#cv { display: block; width: 100%; aspect-ratio: 800 / 640; touch-action: 
 .quizo .btn.ok { border-color: #6fd08a; color: #9be8b0; }
 .quizo .btn.bad { border-color: #e07a6a; color: #ff9d8a; }
 #quizInfo { color: var(--muted); font-size: 12px; }
+.card.shopcard .prayown { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding-top: 8px; border-top: 1px solid var(--line); }
+.card.shopcard .prayown label { font-size: 11px; color: var(--muted); }
+.card.shopcard .prayinrow { display: flex; gap: 6px; }
+.card.shopcard .prayinrow input { min-height: 32px; padding: 5px 12px; font-size: 13px; }
+.card.shopcard .prayinrow .btn { min-height: 32px; padding: 4px 14px; font-size: 13px; }
 .card.shopcard .row2 .btn { min-height: 30px; padding: 4px 14px; font-size: 13px; }
 .xamcard { max-height: 90vh; overflow-y: auto; }
 .xamhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -252,6 +257,13 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
     <h2 id="prayTitle">Cầu nguyện</h2>
     <p style="margin:0;font-size:11px;color:var(--muted)">Chọn vị bạn muốn cầu. Bạn sẽ bái lạy và lời cầu hiện cho mọi người cùng thấy.</p>
     <div id="prayList"></div>
+    <form id="prayForm" class="prayown" autocomplete="off">
+      <label for="prayText">Hoặc tự viết điều bạn cầu</label>
+      <div class="prayinrow">
+        <input type="text" id="prayText" maxlength="60" placeholder="Ví dụ: gia đình bình an">
+        <button class="btn" type="submit">Cầu</button>
+      </div>
+    </form>
     <div class="row2"><button class="btn" id="prayClose" type="button">Đóng</button></div>
   </div>
 </div>
@@ -1133,15 +1145,23 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
     if (Math.hypot(me.x - PRAY_STAND.x, me.y - PRAY_STAND.y) > 34) {
       me.tx = PRAY_STAND.x; me.ty = PRAY_STAND.y; me.sitAfter = null; me.incenseAfter = false; me.offerAfter = false; me.xamAfter = false; me.shopAfter = false; me.sweepAfter = false; me.ysAfter = null; me.prayAfter = true; return;
     }
-    me.prayAfter = false; me.tx = me.ty = null; prayRender(); $('prayBox').hidden = false;
+    me.prayAfter = false; me.tx = me.ty = null; prayRender(); $('prayBox').hidden = false; $('prayText').value = '';
   }
   function prayClose() { $('prayBox').hidden = true; }
+  function prayOwn(text) {
+    text = text.replace(/[\u0000-\u001f\u007f-\u009f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!text) { $('prayText').focus(); return; }
+    var low = text.charAt(0).toLowerCase() + text.slice(1);
+    $('prayText').value = '';
+    prayDo({ own: true, name: 'chư Phật', wish: low, say: 'Con xin cầu ' + low });
+  }
+  $('prayForm').addEventListener('submit', function (e) { e.preventDefault(); prayOwn($('prayText').value); });
   function prayDo(it) {
     prayClose(); if (!me.entered || !admitted || me.a) return;
     if (me.sweep) cancelSweep('Bạn đã dừng quét chùa nên chưa được điểm');
     if (me.p === 'sit') standUp();
     me.tx = me.ty = null; me.sitAfter = null; me.incenseAfter = false; me.offerAfter = false; me.xamAfter = false; me.prayAfter = false; me.shopAfter = false; me.sweepAfter = false; me.ysAfter = null;
-    startAction('bow'); bowl(330, 0.07); say(it.say); addLog('', 'Bạn cầu ' + it.name + ': ' + it.wish.toLowerCase().replace('cầu ', ''), true);
+    startAction('bow'); bowl(330, 0.07); say(it.say); addLog('', it.own ? 'Bạn cầu: ' + it.wish : 'Bạn cầu ' + it.name + ': ' + it.wish.toLowerCase().replace('cầu ', ''), true);
   }
   function shopClose() { $('shopBox').hidden = true; }
   function shopToggle(it) { var eq = eqPref(); eqSave(eq ^ it.bit); syncItems(); shopRender(); }
@@ -2726,10 +2746,10 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
   function drawCrane(t) {
     var T = 46, p = t % T, dir, u0;
     if (p < 18) { dir = 1; u0 = p / 18; } else if (p >= 23 && p < 41) { dir = -1; u0 = (p - 23) / 18; } else return;
-    function pos(u) { var xx = dir > 0 ? 130 + u * 540 : 670 - u * 540; return { x: xx, y: 58 + 14 * Math.sin(u * 7.2 + (dir > 0 ? 0 : 1.6)) + 8 * Math.sin(u * 2.9) }; }
+    function pos(u) { var xx = dir > 0 ? 130 + u * 540 : 670 - u * 540; return { x: xx, y: 70 + 12 * Math.sin(u * 7.2 + (dir > 0 ? 0 : 1.6)) + 8 * Math.sin(u * 2.9) }; }
     var h = pos(u0), h2 = pos(u0 + 0.006), slope = Math.atan2(h2.y - h.y, Math.abs(h2.x - h.x)), fade = Math.min(1, u0 * 8, (1 - u0) * 8), sc0 = 0.66 + 0.1 * Math.sin(u0 * Math.PI);
     var fl = Math.sin(t * 3.1) * 0.9 + 0.1 * Math.sin(t * 6.2), fz = 0.85 + 0.15 * Math.sin(t * 2);
-    ctx.save(); ctx.beginPath(); ctx.rect(196, 30, 408, 124); ctx.clip(); ctx.globalAlpha = fade;
+    ctx.save(); ctx.beginPath(); ctx.rect(196, 0, 408, 160); ctx.clip(); ctx.globalAlpha = fade;
     // vệt đuôi: ba sợi chấm mờ dần
     var N = 34, cols = ['#ffffff', '#bfe3ff', '#ffe7a6'], st, i;
     for (st = 0; st < 3; st++) {
