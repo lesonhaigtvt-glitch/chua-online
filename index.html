@@ -184,8 +184,8 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
     <canvas id="cv" aria-label="Chánh điện của chùa"></canvas>
     <div id="banner" hidden>Chùa đang đủ 30 phật tử. Bạn sẽ vào ngay khi có chỗ trống.</div>
     <div id="toast" role="status"></div>
-    <aside class="rank" id="rank" aria-label="Bảng xếp hạng công đức">
-      <button class="rankHead" id="rankHead" type="button" aria-expanded="true">Top 10 công đức</button>
+    <aside class="rank closed" id="rank" aria-label="Bảng xếp hạng công đức">
+      <button class="rankHead" id="rankHead" type="button" aria-expanded="false">Top 10 công đức</button>
       <ol id="rankList"></ol>
       <div id="rankMe"></div>
       <div id="rankDay"></div>
@@ -206,14 +206,11 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
   <symbol id="i-mo" viewBox="0 0 24 24"><ellipse cx="10.500" cy="14" rx="7" ry="5.500"/><path d="M7.500 14.500q3 1.500 6 0M17.500 9l3-4.500M19 4l2.200 2.200"/></symbol>
 </defs></svg>
   <div class="actions" id="actions">
-    <button class="act" id="bWalk" type="button" title="Đi lại" aria-label="Đi lại"><svg><use href="#i-walk"/></svg><span>Đi lại</span></button>
     <button class="act" id="bSit" type="button" title="Ngồi xuống hoặc đứng lên" aria-label="Ngồi xuống"><svg><use id="sitUse" href="#i-sit"/></svg><span id="sitLabel">Ngồi</span></button>
     <button class="act" id="bBow" type="button" title="Bái lạy" aria-label="Bái lạy"><svg><use href="#i-bow"/></svg><span>Bái lạy</span></button>
     <button class="act hot" id="bIncense" type="button" title="Thắp hương, được 10 điểm công đức" aria-label="Thắp hương"><svg><use href="#i-incense"/></svg><span>Thắp hương</span></button>
-    <button class="act" id="bOffer" type="button" title="Công đức vào thùng" aria-label="Công đức"><svg><use href="#i-box"/></svg><span>Công đức</span></button>
     <button class="act" id="bRps" type="button" title="Oẳn tù tì cá cược điểm công đức" aria-label="Oẳn tù tì"><svg><use href="#i-rps"/></svg><span>Oẳn tù tì</span></button>
     <button class="act" id="bShare" type="button" title="Chia sẻ điểm công đức cho phật tử khác" aria-label="Chia sẻ công đức"><svg><use href="#i-share"/></svg><span>Chia sẻ</span></button>
-    <button class="act" id="bPray" type="button" title="Cầu nguyện các Quan: thăng tiến, học hành, công việc, sản lượng" aria-label="Cầu nguyện"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1.5 3 4 4.6 4 8a4 4 0 0 1-8 0c0-3.4 2.5-5 4-8z"/><path d="M5 20h14M8 20v-3m8 3v-3"/></svg><span>Cầu nguyện</span></button>
     <button class="act" id="bYard" type="button" title="Ra sân chùa hoặc vào chánh điện" aria-label="Sân chùa"><svg><use href="#i-yard"/></svg><span id="yardLabel">Sân chùa</span></button>
     <button class="act hot" id="bMo" type="button" title="Gõ mõ, mỗi tiếng 1 điểm công đức (tối đa 100 điểm mỗi phút, 20000 điểm mỗi ngày)" aria-label="Gõ mõ"><svg><use href="#i-mo"/></svg><span>Gõ mõ</span></button>
   </div>
@@ -1346,13 +1343,13 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
     for (i = 0; i < 700; i++) { var gx = hr() * W, gy = 238 + hr() * (H - 238), gh = 3 + (gy - 235) / 60; c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + (hr() - 0.5) * 3, gy - gh); c.stroke(); }
     // sân lát đá phiến xanh nhạt ở giữa, phối cảnh
     var pf = function (y, f) { var u = (y - 235) / (H - 235); return 400 + (f - 0.5) * (330 + u * 430); };
-    g = c.createLinearGradient(0, 235, 0, H); g.addColorStop(0, '#cfe3d0'); g.addColorStop(1, '#9fbfa9');
+    g = c.createLinearGradient(0, 235, 0, H); g.addColorStop(0, '#f1e6cb'); g.addColorStop(1, '#d2bd91');
     c.fillStyle = g; c.beginPath(); c.moveTo(pf(235, 0), 235); c.lineTo(pf(235, 1), 235); c.lineTo(pf(H, 1), H); c.lineTo(pf(H, 0), H); c.closePath(); c.fill();
-    c.strokeStyle = 'rgba(60,100,80,.35)'; c.lineWidth = 1.1;
+    c.strokeStyle = 'rgba(130,95,50,.32)'; c.lineWidth = 1.1;
     var yy = 235, stp = 9; while (yy < H) { yy += stp; stp *= 1.14; c.beginPath(); c.moveTo(pf(yy, 0), yy); c.lineTo(pf(yy, 1), yy); c.stroke(); }
     for (i = 0; i <= 8; i++) { c.beginPath(); c.moveTo(pf(235, i / 8), 235); c.lineTo(pf(H, i / 8), H); c.stroke(); }
-    c.strokeStyle = 'rgba(70,120,70,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(pf(235, 0), 235); c.lineTo(pf(H, 0), H); c.moveTo(pf(235, 1), 235); c.lineTo(pf(H, 1), H); c.stroke();
-    for (i = 0; i < 70; i++) { var my = 240 + hr() * (H - 240), mx = pf(my, hr()); c.fillStyle = 'rgba(70,140,70,' + (0.18 + hr() * 0.25).toFixed(2) + ')'; ell(c, mx, my, 5 + hr() * 9, 1.5 + hr() * 2.5); }
+    c.strokeStyle = 'rgba(176,130,50,.7)'; c.lineWidth = 2; c.beginPath(); c.moveTo(pf(235, 0), 235); c.lineTo(pf(H, 0), H); c.moveTo(pf(235, 1), 235); c.lineTo(pf(H, 1), H); c.stroke();
+    for (i = 0; i < 70; i++) { var my = 240 + hr() * (H - 240), mx = pf(my, hr()); c.fillStyle = 'rgba(170,125,60,' + (0.14 + hr() * 0.2).toFixed(2) + ')'; ell(c, mx, my, 5 + hr() * 9, 1.5 + hr() * 2.5); }
     // lá bồ đề nét: viền tối, gân giữa sáng
     function hLeaf2(x, y, r, rot, col) {
       c.save(); c.translate(x, y); c.rotate(rot);
@@ -1479,12 +1476,6 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
     bgBack = o; HALOS.length = 0;
     o = document.createElement('canvas'); o.width = W * 2; o.height = H * 2;
     c = o.getContext('2d'); c.scale(2, 2);
-    // bảng hiệu sát mép trên
-    c.fillStyle = '#1f4a35'; rr(c, 255, 2, 290, 25, 7); c.fill();
-    c.strokeStyle = '#d6a845'; c.lineWidth = 1.6; rr(c, 258, 5, 284, 19, 5); c.stroke();
-    c.fillStyle = '#f0d27a'; c.font = '700 15px ' + FD; c.textAlign = 'center'; c.textBaseline = 'middle';
-    c.fillText('Nam Mô A Di Đà Phật', 400, 15.5);
-
     // các tượng trên bệ (đáy đài sen ở y = 178)
     drawStanding(c, 232, 178, 0.66, 'quan');
     drawStanding(c, 568, 178, 0.66, 'dia');
@@ -1522,7 +1513,7 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
     bigPlant(c, 124, 292, 1.0, 0); bigPlant(c, 676, 292, 1.0, 1);
 
     // thảm đỏ
-    g = c.createLinearGradient(0, 235, 0, H); g.addColorStop(0, '#2a8a63'); g.addColorStop(1, '#47b583');
+    g = c.createLinearGradient(0, 235, 0, H); g.addColorStop(0, '#7a1710'); g.addColorStop(1, '#b02a20');
     c.fillStyle = g; c.beginPath(); c.moveTo(362, 235); c.lineTo(438, 235); c.lineTo(474, H); c.lineTo(326, H); c.closePath(); c.fill();
     c.strokeStyle = '#d6a845'; c.lineWidth = 2;
     c.beginPath(); c.moveTo(366, 235); c.lineTo(332, H); c.moveTo(434, 235); c.lineTo(468, H); c.stroke();
@@ -1567,14 +1558,14 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
       if (s.abbot) return;
       var k = sc(s.y) * (s.main ? 1.28 : 1);
       c.fillStyle = 'rgba(0,0,0,.28)'; ell(c, s.x, s.y + 5 * k, 33 * k, 11 * k);
-      var cg = c.createLinearGradient(0, s.y - 10 * k, 0, s.y + 8 * k); cg.addColorStop(0, s.main ? '#9ff0d4' : '#7fe0c0'); cg.addColorStop(1, s.main ? '#2a8c70' : '#2f9a7c');
+      var cg = c.createLinearGradient(0, s.y - 10 * k, 0, s.y + 8 * k); cg.addColorStop(0, s.main ? '#ffdf8a' : '#f6cd5c'); cg.addColorStop(1, s.main ? '#d6951c' : '#c4861a');
       c.fillStyle = cg; ell(c, s.x, s.y, 30 * k, 12 * k);
-      c.strokeStyle = s.main ? '#d6a845' : '#1d6a58'; c.lineWidth = s.main ? 2 : 1.2; c.beginPath(); c.ellipse(s.x, s.y, 30 * k, 12 * k, 0, 0, PI2); c.stroke();
+      c.strokeStyle = s.main ? '#a8281c' : '#8a5a14'; c.lineWidth = s.main ? 2 : 1.2; c.beginPath(); c.ellipse(s.x, s.y, 30 * k, 12 * k, 0, 0, PI2); c.stroke();
       if (s.main) {
         c.strokeStyle = 'rgba(255,236,160,.85)'; c.lineWidth = 1; c.beginPath(); c.ellipse(s.x, s.y, 21 * k, 8 * k, 0, 0, PI2); c.stroke();
         for (var pk = 0; pk < 8; pk++) { var pa = pk / 8 * PI2; c.fillStyle = 'rgba(255,236,160,.9)'; ell(c, s.x + Math.cos(pa) * 13 * k, s.y + Math.sin(pa) * 5 * k - 0.5, 1.8 * k, 0.9 * k); }
       }
-      c.fillStyle = '#f0d070'; ell(c, s.x, s.y - 1 * k, 4 * k, 2 * k);
+      c.fillStyle = s.main ? '#b3221a' : '#9a2a1c'; ell(c, s.x, s.y - 1 * k, 4 * k, 2 * k);
     });
     // thùng công đức và mõ
     drawBox(c, BOX.x, BOX.y, 0.95);
@@ -1586,8 +1577,9 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
       var bgd = c.createLinearGradient(0, 25, 0, 600); bgd.addColorStop(0, 'rgba(255,252,205,.24)'); bgd.addColorStop(1, 'rgba(255,252,205,0)');
       c.fillStyle = bgd; c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(p[2], p[3]); c.lineTo(p[4], p[5]); c.lineTo(p[6], p[7]); c.closePath(); c.fill();
     });
+    var wg = c.createRadialGradient(400, 250, 20, 400, 300, 420); wg.addColorStop(0, 'rgba(255,205,115,.2)'); wg.addColorStop(1, 'rgba(255,205,115,0)'); c.fillStyle = wg; c.fillRect(0, 205, W, H - 205);
     var vg = c.createRadialGradient(400, 330, 230, 400, 330, 560);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(10,60,35,.3)');
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(40,45,20,.3)');
     c.fillStyle = vg; c.fillRect(0, 0, W, H);
     bg = o;
   }
@@ -4026,14 +4018,12 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
     if (m) keys[m] = 0;
   });
   window.addEventListener('blur', function () { keys.l = keys.r = keys.u = keys.d = 0; });
-  $('bWalk').onclick = function () { if (me.p === 'sit') standUp(); toast('Chạm vào sàn chùa hoặc dùng phím mũi tên để đi lại'); };
   $('bSit').onclick = function () { if (me.p === 'sit') { if (!me.a) standUp(); } else if (me.sc === 'y') sitNearestYard(); else sitNearest(); };
   $('bBow').onclick = doBow;
   $('bIncense').onclick = doIncense;
-  $('bOffer').onclick = doOffer;
   $('bMo').onclick = tapMo;
   $('bShare').onclick = shareOpen;
-  $('bRps').onclick = rpsOpen; $('bYard').onclick = function () { goScene(me.sc === 'y' ? '' : 'y'); }; $('shopClose').onclick = shopClose; $('bPray').onclick = prayOpen; $('prayClose').onclick = prayClose; $('miscClose').onclick = miscClose; [0, 1, 2].forEach(function (qi) { $('quizO' + qi).onclick = function () { quizPick(qi); }; });
+  $('bRps').onclick = rpsOpen; $('bYard').onclick = function () { goScene(me.sc === 'y' ? '' : 'y'); }; $('shopClose').onclick = shopClose; $('prayClose').onclick = prayClose; $('miscClose').onclick = miscClose; [0, 1, 2].forEach(function (qi) { $('quizO' + qi).onclick = function () { quizPick(qi); }; });
   $('xamClose').onclick = xamClose; $('xamShare').onclick = xamShareSay; $('xamAgain').onclick = function () { xamClose(); xamStart(); };
   $('rpsForm').addEventListener('submit', rpsSend);
   $('rpsAccept').onclick = rpsAccept; $('rpsDecline').onclick = rpsDecline; $('rpsClose').onclick = rpsClose;
@@ -4044,17 +4034,15 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
   Array.prototype.forEach.call(document.querySelectorAll('#shareBox .chips button'), function (b) { b.onclick = function () { $('shareAmt').value = b.getAttribute('data-n'); }; });
   function refreshButtons() {
     var on = me.entered && admitted, busy = !!me.a, sitting = me.p === 'sit';
-    $('bWalk').disabled = !on || busy;
     $('bSit').disabled = !on || busy;
     $('bBow').disabled = !on || busy;
     $('bIncense').disabled = !on || busy;
-    $('bOffer').disabled = !on || busy;
-    $('bShare').disabled = !on; $('bPray').disabled = !on || busy;
+    $('bShare').disabled = !on;
     $('bRps').disabled = !on;
     var yd = me.sc === 'y'; $('bYard').disabled = !on || busy; $('yardLabel').textContent = yd ? 'Chánh điện' : 'Sân chùa';
     syncItems(); if (!$('shopBox').hidden) { var sg = ownedMask() + '|' + eqPref() + '|' + myScore() + '|' + shopBusy; if (sg !== shopSig) { shopSig = sg; shopRender(); } }
     $('bMo').disabled = !on;
-    if (me.sc === 'y') { $('bIncense').disabled = true; $('bOffer').disabled = true; $('bMo').disabled = true; }
+    if (me.sc === 'y') { $('bIncense').disabled = true; $('bMo').disabled = true; }
     $('sitLabel').textContent = sitting ? 'Đứng' : 'Ngồi';
     $('sitUse').setAttribute('href', sitting ? '#i-stand' : '#i-sit');
     $('bSit').setAttribute('aria-label', sitting ? 'Đứng lên' : 'Ngồi xuống');
@@ -4305,7 +4293,7 @@ select { width: 100%; font: inherit; color: var(--cream); background: var(--pane
   $('rankHead').addEventListener('click', function () {
     var r = $('rank'), closed = r.classList.toggle('closed'); $('rankHead').setAttribute('aria-expanded', closed ? 'false' : 'true');
   });
-  if ($('stage').getBoundingClientRect().width < 560) { $('rank').classList.add('closed'); $('rankHead').setAttribute('aria-expanded', 'false'); }
+  $('rank').classList.add('closed'); $('rankHead').setAttribute('aria-expanded', 'false');
   setInterval(function () { if (tapDirty && me.entered) { tapDirty = false; push({ tk: me.tk, m: merit.session }); } }, 300);
   setInterval(flushMerit, 800);
   setInterval(renderBoard, 500);
